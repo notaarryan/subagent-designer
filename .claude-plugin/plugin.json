@@ -1,0 +1,9 @@
+{
+  "name": "subagent-designer",
+  "version": "1.0.0",
+  "description": "Create, edit and audit Claude Code subagents with an overlap check, short interviews and safe house rules.",
+  "author": { "name": "Aryan Parmar", "url": "https://github.com/notaarryan" },
+  "repository": "https://github.com/notaarryan/subagent-designer",
+  "license": "MIT",
+  "keywords": ["subagents", "agents", "audit"]
+}

@@ -35,7 +35,7 @@ To change these, edit the **House rules** section in `SKILL.md`.
 **Claude Code**
 
 ```bash
-git clone https://github.com/notaarryan/subagent-designer.git /tmp/subagent-designer && mkdir -p ~/.claude/skills && cp -R /tmp/subagent-designer/subagent-designer ~/.claude/skills/
+git clone https://github.com/notaarryan/subagent-designer.git /tmp/subagent-designer && mkdir -p ~/.claude/skills && cp -R /tmp/subagent-designer/skills/subagent-designer ~/.claude/skills/
 ```
 
 Restart Claude Code, or run `/reload-skills`.
@@ -43,6 +43,13 @@ Restart Claude Code, or run `/reload-skills`.
 **Claude app (claude.ai)**
 
 Zip the `subagent-designer` folder and upload it as a skill in the app's skill settings. Skills on your Claude account also sync to Claude Code.
+
+**As a plugin** (the command becomes `/subagent-designer:subagent-designer`):
+
+```
+/plugin marketplace add notaarryan/codebase-setup
+/plugin install subagent-designer@notaarryan
+```
 
 ## Usage
 
