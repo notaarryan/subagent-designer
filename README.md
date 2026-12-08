@@ -67,7 +67,7 @@ Example result:
 name: test-runner
 description: Runs tests, builds and type checks, and investigates any failures. Use when tests or a build need to run.
 model: sonnet
-disallowedTools: Edit, Write
+disallowedTools: Edit, Write, NotebookEdit
 ---
 You are a test runner. Run the project's tests and diagnose failures without changing any files.
 ...

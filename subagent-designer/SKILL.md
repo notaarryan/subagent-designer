@@ -96,7 +96,7 @@ Edit this section to change the defaults.
 - `inherit`: only if the user asks for it
 
 **Tools**
-- Read-only and diagnosing agents get `disallowedTools: Edit, Write`.
+- Read-only and diagnosing agents get `disallowedTools: Edit, Write, NotebookEdit`.
 - An agent that diagnoses never also fixes. It reports the cause and a suggested fix, and the fix happens in the main conversation, where the user sees the diff.
 - Give only the tools the job needs. Leaving out both `tools` and `disallowedTools` grants every tool.
 
@@ -115,7 +115,7 @@ Edit this section to change the defaults.
 name: <kebab-case-name>
 description: <What it does in one sentence>. Use when <the situation that should trigger it>.<" Use proactively …" only if automatic>
 model: <haiku | sonnet | opus>
-disallowedTools: Edit, Write   # read-only and diagnosing agents only; delete this line otherwise
+disallowedTools: Edit, Write, NotebookEdit   # read-only and diagnosing agents only; delete this line otherwise
 ---
 You are a <role>. <One sentence on the job and its limits.>
 
