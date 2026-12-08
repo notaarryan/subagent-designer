@@ -15,7 +15,7 @@ Claude Code removed its `/agents` wizard in v2.1.198. Now you ask Claude to writ
 - Changes an existing agent, and lists any house-rule fixes separately so you can turn them down.
 
 **Audit**
-- Reviews all your agents for vague descriptions, overlaps, too much file access, model mismatches, missing report formats and name collisions.
+- Reviews all your agents for vague descriptions, overlaps, too much access (including connector tools they don't need), model mismatches, missing report formats and name collisions.
 - Offers fixes one at a time and never deletes an agent without asking.
 
 ## House rules (defaults)
@@ -23,7 +23,7 @@ Claude Code removed its `/agents` wizard in v2.1.198. Now you ask Claude to writ
 | Rule | Default |
 |---|---|
 | Model | `haiku` for summarizing, `sonnet` for reasoning, `opus` for agents that write code |
-| Access | Read-only and diagnosing agents can't edit files |
+| Access | Read-only and diagnosing agents get an explicit `tools:` allow list (`Read, Grep, Glob`, plus `Bash` or web tools only if needed), so they can't edit files or use connector tools |
 | Separation | Agents that diagnose don't fix. Fixes happen in your main chat, where you see the diff |
 | Output | Every agent ends with a short "Report back" section, with no full logs |
 | Triggering | "Use proactively" only if you ask for it |
@@ -67,7 +67,7 @@ Example result:
 name: test-runner
 description: Runs tests, builds and type checks, and investigates any failures. Use when tests or a build need to run.
 model: sonnet
-disallowedTools: Edit, Write, NotebookEdit
+tools: Bash, Read, Grep, Glob
 ---
 You are a test runner. Run the project's tests and diagnose failures without changing any files.
 ...

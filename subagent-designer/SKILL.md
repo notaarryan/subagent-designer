@@ -75,7 +75,7 @@ Claude Code picks up new agent files within a few seconds; if it doesn't appear,
 2. Check every custom agent against this list:
    - **Vague description**: doesn't say *when* to use the agent
    - **Overlap**: duplicates another agent, a built-in, or an installed skill
-   - **Too much access**: a read-only or diagnosing job that can still Edit or Write
+   - **Too much access**: a read-only or diagnosing agent with no `tools:` allow list (a `disallowedTools` block list still inherits every connector/MCP tool), or with tools its job doesn't need, such as Bash when it never runs commands or WebSearch/WebFetch when it never uses the web
    - **Diagnose and fix in one**: an agent that finds problems also fixes them out of sight
    - **Model mismatch**: breaks the model rule below
    - **No report format**: no "Report back" section, or asks for full logs
@@ -96,9 +96,14 @@ Edit this section to change the defaults.
 - `inherit`: only if the user asks for it
 
 **Tools**
-- Read-only and diagnosing agents get `disallowedTools: Edit, Write, NotebookEdit`.
+- Read-only and diagnosing agents get an explicit `tools:` allow list, never `disallowedTools`. A block list still inherits every connector/MCP tool in the session, such as sending email, deploying, or editing docs.
+  - Start from `Read, Grep, Glob`.
+  - Add `Bash` only if the agent must run commands (tests, builds, `git diff`, audits).
+  - Add `WebSearch, WebFetch` only if it needs the web.
+  - Add an MCP tool only if the job needs it, by its exact name.
+- An agent with `Bash` can still write files through the shell, so its prompt must forbid commands that change files.
 - An agent that diagnoses never also fixes. It reports the cause and a suggested fix, and the fix happens in the main conversation, where the user sees the diff.
-- Give only the tools the job needs. Leaving out both `tools` and `disallowedTools` grants every tool.
+- Give only the tools the job needs. Leaving out both `tools` and `disallowedTools` grants every tool, including every MCP tool.
 
 **Output**
 - Every agent's prompt ends with a **Report back** section: short, specific (file:line where relevant), no full logs, no passing output.
@@ -115,7 +120,7 @@ Edit this section to change the defaults.
 name: <kebab-case-name>
 description: <What it does in one sentence>. Use when <the situation that should trigger it>.<" Use proactively …" only if automatic>
 model: <haiku | sonnet | opus>
-disallowedTools: Edit, Write, NotebookEdit   # read-only and diagnosing agents only; delete this line otherwise
+tools: Read, Grep, Glob   # read-only and diagnosing agents: add Bash only to run commands, WebSearch, WebFetch only for the web; delete this line otherwise
 ---
 You are a <role>. <One sentence on the job and its limits.>
 
@@ -136,6 +141,6 @@ Keep it under <N> lines. Never paste full logs.
 - `name` (required): unique id, no `:`
 - `description` (required): when Claude should delegate to this agent
 - `tools`: allowlist, comma-separated or a YAML list; omitted means all tools
-- `disallowedTools`: tools removed from the inherited or listed set
+- `disallowedTools`: tools removed from the inherited or listed set; anything it doesn't name, including every MCP tool, is still granted
 - `model`: `haiku`, `sonnet`, `opus`, a full model ID, or `inherit`
 - Others: `permissionMode`, `maxTurns`, `skills`, `mcpServers`, `hooks`, `memory`, `effort`, `isolation`, `color`. Unknown fields are ignored silently, so check spelling.
