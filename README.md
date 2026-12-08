@@ -15,7 +15,7 @@ Claude Code removed its `/agents` wizard in v2.1.198. Now you ask Claude to writ
 - Changes an existing agent, and lists any house-rule fixes separately so you can turn them down.
 
 **Audit**
-- Reviews all your agents for vague descriptions, overlaps, too much access (including connector tools they don't need), model mismatches, missing report formats and name collisions.
+- Reviews all your agents for vague descriptions, overlaps, too much access (including connector tools they don't need, and Bash without a rule against changing files), model mismatches, missing report formats and name collisions.
 - Offers fixes one at a time and never deletes an agent without asking.
 
 ## House rules (defaults)
@@ -23,7 +23,7 @@ Claude Code removed its `/agents` wizard in v2.1.198. Now you ask Claude to writ
 | Rule | Default |
 |---|---|
 | Model | `haiku` for summarizing, `sonnet` for reasoning, `opus` for agents that write code |
-| Access | Read-only and diagnosing agents get an explicit `tools:` allow list (`Read, Grep, Glob`, plus `Bash` or web tools only if needed), so they can't edit files or use connector tools |
+| Access | Read-only and diagnosing agents get an explicit `tools:` allow list (`Read, Grep, Glob`, plus `Bash` or web tools only if needed, and MCP tools only by exact name) instead of `disallowedTools`, because a block list still inherits every connector tool. Any agent with `Bash` is told never to run commands that change files |
 | Separation | Agents that diagnose don't fix. Fixes happen in your main chat, where you see the diff |
 | Output | Every agent ends with a short "Report back" section, with no full logs |
 | Triggering | "Use proactively" only if you ask for it |

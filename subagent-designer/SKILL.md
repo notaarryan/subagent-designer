@@ -75,7 +75,7 @@ Claude Code picks up new agent files within a few seconds; if it doesn't appear,
 2. Check every custom agent against this list:
    - **Vague description**: doesn't say *when* to use the agent
    - **Overlap**: duplicates another agent, a built-in, or an installed skill
-   - **Too much access**: a read-only or diagnosing agent with no `tools:` allow list (a `disallowedTools` block list still inherits every connector/MCP tool), or with tools its job doesn't need, such as Bash when it never runs commands or WebSearch/WebFetch when it never uses the web
+   - **Too much access**: a read-only or diagnosing agent with no `tools:` allow list (a `disallowedTools` block list still inherits every connector/MCP tool), or with tools its job doesn't need, such as Bash when it never runs commands, WebSearch/WebFetch when it never uses the web, or MCP tools it doesn't use or that aren't named exactly; or any agent with `Bash` whose prompt doesn't forbid commands that change files
    - **Diagnose and fix in one**: an agent that finds problems also fixes them out of sight
    - **Model mismatch**: breaks the model rule below
    - **No report format**: no "Report back" section, or asks for full logs
@@ -101,7 +101,7 @@ Edit this section to change the defaults.
   - Add `Bash` only if the agent must run commands (tests, builds, `git diff`, audits).
   - Add `WebSearch, WebFetch` only if it needs the web.
   - Add an MCP tool only if the job needs it, by its exact name.
-- An agent with `Bash` can still write files through the shell, so its prompt must forbid commands that change files.
+- Any agent with `Bash` can write files through the shell, so its prompt must forbid commands that change files. An agent that writes code makes its changes with Edit and Write, where the user sees them.
 - An agent that diagnoses never also fixes. It reports the cause and a suggested fix, and the fix happens in the main conversation, where the user sees the diff.
 - Give only the tools the job needs. Leaving out both `tools` and `disallowedTools` grants every tool, including every MCP tool.
 
@@ -120,7 +120,7 @@ Edit this section to change the defaults.
 name: <kebab-case-name>
 description: <What it does in one sentence>. Use when <the situation that should trigger it>.<" Use proactively …" only if automatic>
 model: <haiku | sonnet | opus>
-tools: Read, Grep, Glob   # read-only and diagnosing agents: add Bash only to run commands, WebSearch, WebFetch only for the web; delete this line otherwise
+tools: Read, Grep, Glob   # read-only and diagnosing agents: add Bash only to run commands, WebSearch, WebFetch only for the web, MCP tools only by exact name; delete this line otherwise
 ---
 You are a <role>. <One sentence on the job and its limits.>
 
@@ -129,6 +129,7 @@ You are a <role>. <One sentence on the job and its limits.>
 3. <Last step>
 
 Never <the one thing this agent must not do>.
+<If it has Bash:> Never run commands that change files (no redirects, `sed -i`, `rm`, `mv`, `git checkout`, installs, or formatters that write).
 
 Report back:
 - <first item, e.g. result in one line>
